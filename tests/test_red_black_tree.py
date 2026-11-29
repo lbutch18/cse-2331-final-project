@@ -103,16 +103,16 @@ class TestRedBlackTree:
         _insert_from_key_list(test_tree, expected_nodes)
 
         _assert_red_black_properties(test_tree)
-        actual_nodes = test_tree.traverse(test_tree.root)
+        actual_nodes = test_tree.traverse()
         assert sorted(expected_nodes) == actual_nodes
 
     # TRAVERSE()
 
-    def test_traverse_empty_tree_root(self):
+    def test_traverse_empty_tree(self):
         test_tree = RedBlackTree()
         expected_list = []
 
-        actual_list = test_tree.traverse(test_tree.root)
+        actual_list = test_tree.traverse()
         assert actual_list == expected_list
 
     def test_traverse_empty_tree_only_root(self):
@@ -120,37 +120,17 @@ class TestRedBlackTree:
         test_tree.insert(0)
         expected_list = [0]
 
-
-        actual_list = test_tree.traverse(test_tree.root)
+        actual_list = test_tree.traverse()
         assert actual_list == expected_list
 
-    def test_traverse_large_tree_root(self):
+    def test_traverse_large_tree(self):
         test_tree = RedBlackTree()
         nodes = [41, 38, 31, 12, 19, 8]
         _insert_from_key_list(test_tree, nodes)
         expected_list = sorted(nodes)
 
-        actual_list = test_tree.traverse(test_tree.root)
+        actual_list = test_tree.traverse()
         assert actual_list == expected_list
-
-    def test_traverse_large_tree_left(self):
-        test_tree = RedBlackTree()
-        nodes = [41, 38, 31, 12, 19, 8]
-        _insert_from_key_list(test_tree, nodes)
-        expected_list = [8, 12, 19, 31]
-
-        actual_list = test_tree.traverse(test_tree.root.left)
-        assert actual_list == expected_list
-
-    def test_traverse_large_tree_leaf(self):
-        test_tree = RedBlackTree()
-        nodes = [41, 38, 31, 12, 19, 8]
-        _insert_from_key_list(test_tree, nodes)
-        expected_list = []
-
-        actual_list = test_tree.traverse(test_tree.root.left.left.left.left)
-        assert actual_list == expected_list
-
 
     # DELETE()
 
