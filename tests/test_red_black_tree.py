@@ -68,6 +68,8 @@ def _simple_paths_equal_num_black_nodes(tree):
 
 
 class TestRedBlackTree:
+    ### UNIT TESTS
+    
     # CONSTRUCTOR
     # Ensure constructor creates empty tree (root is None)
     def test_constructor(self):
@@ -241,5 +243,50 @@ class TestRedBlackTree:
         test_tree.delete(41)
         nodes = sorted(nodes)
         nodes.remove(41)
+        assert test_tree.traverse() == nodes
+        _assert_red_black_properties(test_tree)
+
+    ### INTEGRATION TESTS
+    def test_integration_small(self):
+        test_tree = RedBlackTree()
+        nodes = [41, 38, 31, 12]
+        _insert_from_key_list(test_tree, nodes)
+
+        test_tree.delete(test_tree.search(12).key)
+        assert test_tree.traverse() == [31, 38, 41]
+        _assert_red_black_properties(test_tree)
+
+        test_tree.insert(33)
+        assert test_tree.traverse() == [31, 33, 38, 41]
+        _assert_red_black_properties(test_tree)
+        
+        test_tree.delete(33)
+        assert test_tree.traverse() == [31, 38, 41]
+        _assert_red_black_properties(test_tree)
+
+        test_tree.insert(6)
+        assert test_tree.traverse() == [6, 31, 38, 41]
+        _assert_red_black_properties(test_tree)
+
+    ### INTEGRATION TESTS
+    def test_integration_large(self):
+        test_tree = RedBlackTree()
+        nodes = [5, 29, 26, 90, 22, 294, 239, 4923, 6, 283, 47, 48, 293]
+        _insert_from_key_list(test_tree, nodes)
+        nodes = sorted(nodes)
+
+        test_tree.delete(test_tree.search(26).key)
+        nodes.remove(26)
+        assert test_tree.traverse() == nodes
+        _assert_red_black_properties(test_tree)
+
+        test_tree.insert(92)
+        nodes.append(92)
+        nodes = sorted(nodes)
+        assert test_tree.traverse() == nodes
+        _assert_red_black_properties(test_tree)
+
+        test_tree.delete(test_tree.search(283).key)
+        nodes.remove(283)
         assert test_tree.traverse() == nodes
         _assert_red_black_properties(test_tree)
