@@ -170,3 +170,76 @@ class TestRedBlackTree:
         assert test_tree.search(0) is None  
     
     # DELETE()
+
+    def test_delete_to_empty(self):
+        test_tree = RedBlackTree()
+        test_tree.insert(0)
+
+        test_tree.delete(0)
+        assert test_tree.root is None
+
+    def test_delete_to_one(self):
+            test_tree = RedBlackTree()
+            _insert_from_key_list(test_tree, [0, 1])
+    
+            test_tree.delete(0)
+            assert test_tree.root.parent is None
+            assert not test_tree.root.color
+            assert test_tree.root.key == 1
+            assert test_tree.root.left is None
+            assert test_tree.root.right is None
+
+    def test_delete_many_root(self):
+        test_tree = RedBlackTree()
+        nodes = [41, 38, 31, 12, 19, 8]
+        _insert_from_key_list(test_tree, nodes)
+
+        test_tree.delete(38)
+        nodes = sorted(nodes)
+        nodes.remove(38)
+        assert test_tree.traverse() == nodes
+        _assert_red_black_properties(test_tree)
+
+    def test_delete_many_almost_leaf(self):
+        test_tree = RedBlackTree()
+        nodes = [41, 38, 31, 12, 19, 8]
+        _insert_from_key_list(test_tree, nodes)
+
+        test_tree.delete(8)
+        nodes = sorted(nodes)
+        nodes.remove(8)
+        assert test_tree.traverse() == nodes
+        _assert_red_black_properties(test_tree)
+
+    def test_delete_many_middle_red(self):
+        test_tree = RedBlackTree()
+        nodes = [41, 38, 31, 12, 19, 8]
+        _insert_from_key_list(test_tree, nodes)
+
+        test_tree.delete(19)
+        nodes = sorted(nodes)
+        nodes.remove(19)
+        assert test_tree.traverse() == nodes
+        _assert_red_black_properties(test_tree)
+
+    def test_delete_many_middle_black(self):
+        test_tree = RedBlackTree()
+        nodes = [41, 38, 31, 12, 19, 8]
+        _insert_from_key_list(test_tree, nodes)
+
+        test_tree.delete(12)
+        nodes = sorted(nodes)
+        nodes.remove(12)
+        assert test_tree.traverse() == nodes
+        _assert_red_black_properties(test_tree)
+
+    def test_delete_one_from_leaf_and_root(self):
+        test_tree = RedBlackTree()
+        nodes = [41, 38, 31, 12, 19, 8]
+        _insert_from_key_list(test_tree, nodes)
+
+        test_tree.delete(41)
+        nodes = sorted(nodes)
+        nodes.remove(41)
+        assert test_tree.traverse() == nodes
+        _assert_red_black_properties(test_tree)

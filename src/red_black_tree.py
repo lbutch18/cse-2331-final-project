@@ -146,3 +146,101 @@ class RedBlackTree:
                 return _search(node.right, key)
 
         return _search(self.root, key)
+
+    def _tree_min(self, node):
+        while node.left is not None:
+            node = node.left
+        return node
+
+    # precondition: key is the key of at least one node in tree
+    def delete(self, key):
+        node = self.search(key)            
+
+        color = node.color
+        if node.left is None:
+            x = node.right
+            parent = node
+            self._transplant(node, x)
+        elif node.right is None:
+            x = node.left
+            parent = node
+            self._transplant(node, x)
+        else:
+            y = self._tree_min(node.right)
+            color = y.color
+            x = y.right
+            parent = y
+            if y.parent is node:
+                if x is not None:
+                    x.parent = y
+            else:
+                self._transplant(y, x)
+                y.right = node.right
+                y.right.parent = y
+            self._transplant(node, y)
+            y.left = node.left
+            y.left.parent = y
+            y.color = node.color
+        if not color: # node color is black
+            self._delete_fixup(x, parent)
+
+    def _transplant(self, u, v):
+        if u.parent is None:
+            self.root = v
+        elif u is u.parent.left:
+            u.parent.left = v
+        else:
+            u.parent.right = v
+        if v is not None:
+            v.parent = u.parent
+
+    def _delete_fixup(self, node, parent):
+        while node is not self.root and (node is None or not node.color):
+            if node is parent.left:
+                sibling = parent.right
+                if sibling is not None and sibling.color:
+                    sibling.color = False
+                    parent.color = True
+                    self._left_rotate(parent)
+                    sibling = parent.right
+                if sibling is None or ((not sibling.left) and (not sibling.right)):
+                    if sibling is not None: 
+                        sibling.color = True
+                    node = parent
+                    parent = node.parent
+                else:
+                    if not sibling.right.color:
+                        sibling.left.color = False
+                        sibling.color = True
+                        self._right_rotate(sibling)
+                        sibling = parent.right
+                    sibling.color = parent.color
+                    parent.color = False
+                    sibling.right.color = False
+                    self._left_rotate(parent)
+                    node = self.root
+            else:
+                sibling = parent.left
+                if sibling is not None and sibling.color:
+                    sibling.color = False
+                    parent.color = True
+                    self._right_rotate(parent)
+                    sibling = parent.left
+                if sibling is None or ((not sibling.left) and (not sibling.right)):
+                    if sibling is not None:
+                        sibling.color = True
+                    node = parent
+                    parent = node.parent
+                else:
+                    if not sibling.left.color:
+                        sibling.right.color = False
+                        sibling.color = True
+                        self._left_rotate(sibling)
+                        sibling = parent.left
+                    sibling.color = parent.color
+                    parent.color = False
+                    sibling.left.color = False
+                    self._right_rotate(parent)
+                    node = self.root 
+        if node is not None:        
+            node.color = False
