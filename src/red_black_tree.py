@@ -121,3 +121,12 @@ class RedBlackTree:
             x.parent.left = y
         y.right = x
         x.parent = y
+
+    # Given root node, returns inorder (sorted) list of keys from tree rooted at that node
+    def traverse(self, node):
+        list = []
+        if node is not None:
+            list.extend(self.traverse(node.left))
+            list.append(node.key)
+            list.extend(self.traverse(node.right))
+        return list
