@@ -132,6 +132,41 @@ class TestRedBlackTree:
         actual_list = test_tree.traverse()
         assert actual_list == expected_list
 
-    # DELETE()
-
     # SEARCH()
+
+    def test_search_empty(self):
+        test_tree = RedBlackTree()
+
+        assert test_tree.search(0) is None
+    
+    def test_search_one_expect_found(self):
+        test_tree = RedBlackTree()
+        test_tree.insert(0)
+
+        assert test_tree.search(0) is test_tree.root
+    
+    def test_search_one_none(self):
+        test_tree = RedBlackTree()
+        test_tree.insert(0)
+
+        assert test_tree.search(2) is None 
+    
+    def test_search_many_expect_found_middle(self):
+        test_tree = RedBlackTree()
+        _insert_from_key_list(test_tree, [41, 38, 31, 12, 19, 8])
+
+        assert test_tree.search(31) is test_tree.root.left.right 
+
+    def test_search_many_expect_found_right(self):
+        test_tree = RedBlackTree()
+        _insert_from_key_list(test_tree, [41, 38, 31, 12, 19, 8])
+
+        assert test_tree.search(41) is test_tree.root.right 
+
+    def test_search_many_none(self):
+        test_tree = RedBlackTree()
+        _insert_from_key_list(test_tree, [41, 38, 31, 12, 19, 8])
+
+        assert test_tree.search(0) is None  
+    
+    # DELETE()

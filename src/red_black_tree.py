@@ -133,3 +133,16 @@ class RedBlackTree:
             return list
 
         return _traverse(self.root)
+
+    def search(self, key):
+        def _search(node, key):
+            if node is None:
+                return None
+            if key == node.key:
+                return node
+            elif key < node.key:
+                return _search(node.left, key)
+            else:
+                return _search(node.right, key)
+
+        return _search(self.root, key)
