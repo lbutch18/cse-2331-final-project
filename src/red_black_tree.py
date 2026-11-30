@@ -122,7 +122,7 @@ class RedBlackTree:
         y.right = x
         x.parent = y
 
-    # Given root node, returns inorder (sorted) list of keys from tree rooted at that node
+    # Returns inorder (sorted) list of keys from tree
     def traverse(self):
         def _traverse(node):
             list = []
@@ -136,14 +136,12 @@ class RedBlackTree:
 
     def search(self, key):
         def _search(node, key):
-            if node is None:
-                return None
-            if key == node.key:
-                return node
-            elif key < node.key:
-                return _search(node.left, key)
-            else:
-                return _search(node.right, key)
+            while node is not None and key != node.key:
+                if key < node.key:
+                    node = node.left
+                else:
+                    node = node.right
+            return node
 
         return _search(self.root, key)
 
