@@ -201,13 +201,13 @@ class RedBlackTree:
                     parent.color = True
                     self._left_rotate(parent)
                     sibling = parent.right
-                if sibling is None or ((not sibling.left) and (not sibling.right)):
+                if sibling is None or ((sibling.left is None or not sibling.left.color) and (sibling.right is None or not sibling.right.color)):
                     if sibling is not None: 
                         sibling.color = True
                     node = parent
                     parent = node.parent
                 else:
-                    if not sibling.right.color:
+                    if sibling.right is None or not sibling.right.color:
                         sibling.left.color = False
                         sibling.color = True
                         self._right_rotate(sibling)
@@ -224,13 +224,13 @@ class RedBlackTree:
                     parent.color = True
                     self._right_rotate(parent)
                     sibling = parent.left
-                if sibling is None or ((not sibling.left) and (not sibling.right)):
+                if sibling is None or ((sibling.left is None or not sibling.left.color) and (sibling.right is None or not sibling.right.color)):
                     if sibling is not None:
                         sibling.color = True
                     node = parent
                     parent = node.parent
                 else:
-                    if not sibling.left.color:
+                    if sibling.left is None or not sibling.left.color:
                         sibling.right.color = False
                         sibling.color = True
                         self._left_rotate(sibling)
